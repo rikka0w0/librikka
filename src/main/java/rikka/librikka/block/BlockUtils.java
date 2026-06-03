@@ -26,10 +26,9 @@ public class BlockUtils {
      * @param pos
      * @return
      */
-    @SuppressWarnings("deprecation")
 	public static BlockEntity getTileEntitySafely(LevelReader world, BlockPos pos) {
     	// TODO: fix getTileEntitySafely() ChunkPrimer
-    	return world.hasChunkAt(pos) ? world.getBlockEntity(pos) : null;
+    	return world.hasChunk(pos.getX() >> 4, pos.getZ() >> 4) ? world.getBlockEntity(pos) : null;
 //        return world instanceof ChunkCache ? ((ChunkCache) world).getTileEntity(pos, Chunk.CreateEntityType.CHECK) : world.getTileEntity(pos);
     }
 
