@@ -35,7 +35,11 @@ public class StandardInventory implements Container{
 			int slotIndex = dataForOneSlot.getByte("slot") & 255;
 
 			if (slotIndex >= 0 && slotIndex < itemStacks.length) {
-				itemStacks[slotIndex] = ItemStack.parse(registries, dataForOneSlot).orElse(ItemStack.EMPTY);
+				if (dataForOneSlot.contains("id")) {
+					itemStacks[slotIndex] = ItemStack.parse(registries, dataForOneSlot).orElse(ItemStack.EMPTY);
+				} else {
+					itemStacks[slotIndex] = ItemStack.EMPTY;
+				}
 			}
 		}
 	}
