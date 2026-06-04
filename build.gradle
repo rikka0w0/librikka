@@ -4,9 +4,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.140'
 }
 
-final def date = new Date()
-final def dailyVersion = (new java.text.SimpleDateFormat("yyyy-MM-dd-HH-mm-ss")).format(date)
-version = dailyVersion
+version = project.mod_version
 group = "rikka.librikka"
 
 base {
