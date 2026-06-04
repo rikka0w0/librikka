@@ -19,6 +19,7 @@ import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.inventory.InventoryMenu;
 import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
 import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
 import rikka.librikka.model.CodeBasedModel;
@@ -28,13 +29,12 @@ public class ModelGeometryWrapper implements IUnbakedGeometry<ModelGeometryWrapp
 	protected final Function<ModelGeometryBakeContext, BakedModel> bakedModelSupplier;
 	protected final Map<Field, String> textureFields = new HashMap<>();
 	
-	@SuppressWarnings("deprecation")
 	public ModelGeometryWrapper(
 			@Nullable JsonObject textureJsonObj, 
 			@Nullable Class<?> textureSupplier,
 			Function<ModelGeometryBakeContext, BakedModel> bakedModelSupplier) {
 		this(textureJsonObj, textureSupplier, CodeBasedModel.class, 
-				TextureAtlas.LOCATION_BLOCKS, bakedModelSupplier);
+				InventoryMenu.BLOCK_ATLAS, bakedModelSupplier);
 	}
 	
 	/**
